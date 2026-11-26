@@ -80,6 +80,16 @@ class BasePage:
             time.sleep(0.5)
         return False
 
+    def wait_text(self, text, timeout=10):
+        """等待某个精确文字出现；期间自动清理 ANR 弹窗。"""
+        deadline = time.time() + timeout
+        while time.time() < deadline:
+            if self.d(text=text).exists(timeout=1):
+                return True
+            dismiss_anr(self.d)
+            time.sleep(0.5)
+        return False
+
     def find_text_node(self, text):
         """在抽屉容器内部按文字查找节点。"""
         nodes, parents = self._tree()
