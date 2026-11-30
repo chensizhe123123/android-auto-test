@@ -228,3 +228,4 @@ __marimo__/
 # 自动化调试产物
 ui_*.xml
 reports/failure_*.png
+debug_*.png
