@@ -118,12 +118,21 @@ class BasePage:
         return self.d(className="android.widget.ImageButton",
                       description="Close navigation drawer").exists(timeout=1)
 
-    def open_drawer(self):
-        if not self.drawer_open():
-            self.d(className="android.widget.ImageButton",
-                   description="Open navigation drawer").click()
-            time.sleep(1)
-        return self
+    def open_drawer(self, retries=3, timeout=3):
+        """打开抽屉；若当前页无工具栏（如 Settings 独立 Activity），先按返回键退回主页面。"""
+        if self.drawer_open():
+            return self
+        for _ in range(retries):
+            btn = self.d(className="android.widget.ImageButton",
+                         description="Open navigation drawer")
+            if btn.exists(timeout=timeout):
+                btn.click()
+                time.sleep(1)
+                return self
+            # Settings / Help 等独立 Activity 没有抽屉入口，退回上一层
+            self.d.press("back")
+            time.sleep(1.5)
+        raise AssertionError("找不到抽屉按钮：当前页面可能是不带工具栏的独立 Activity")
 
     def goto(self, name, timeout=8):
         dismiss_anr(self.d)
