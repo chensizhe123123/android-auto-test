@@ -66,6 +66,7 @@ def test_tc15_distance_units_feet(app: Device):
     base.goto("Status")
     assert base.wait_title("Status"), "返回 Status 页失败"
     assert base.poll(r"\d+\.\d+ ft", timeout=10) is not None, "Status 页高度未以 ft 显示"
+    app.screenshot("reports/tc15_distance_units_feet.png")
 
     # 还原默认单位，避免污染后续用例
     base.goto("Settings")

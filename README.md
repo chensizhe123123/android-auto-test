@@ -99,3 +99,7 @@ python tools/dump_ui.py ui_dump.xml    # 打印当前页面所有 resource-id �
 - 测试计划中报告目录写作 `report/`，实际实现为 `reports/`，与证据截图共用同一目录；缺陷 Issue 中的截图引用依赖此路径。
 - 阶段 1 的官方示例验证（`testing-samples` 的 Espresso BasicSample）在同一工作区的 `../testing-samples` 内完成，构建产物未纳入本仓库。
 - 自动化仅覆盖可断言的界面状态；Status 页的数值格式化（度分秒、单位换算）由手工执行验证并留存截图。
+
+## 许可
+
+本仓库代码采用 [MIT License](LICENSE)。被测应用 GPSTest 由 barbeau 维护，采用 Apache-2.0，不在本仓库内分发。

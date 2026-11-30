@@ -10,7 +10,8 @@
 实测耗时（模拟器 Pixel_6 / API 34）：点工具栏分享到 Share 弹窗出现约 36 秒，
 弹窗到系统面板约 20 秒。两段都按"耐心等 + 打印耗时"处理，不做秒级断言。
 
-因此用例做两段断言，并把第二段耗时打印出来作为性能证据。
+因此用例做两段断言，并把第二段耗时打印出来作为性能证据。第二段若弹出 ANR
+对话框，用例判失败——正常路径不应出现无响应，见 Issue #1。
 """
 import time
 
@@ -83,3 +84,10 @@ def test_tc20_share_from_status(app: Device):
     print(f"[观测] 系统分享面板出现耗时 {cost:.1f}s")
     app.screenshot("reports/tc20_share_sheet.png")
     app.press("back")
+
+    # 正常路径不允许出现 ANR：弹框即使被点掉、面板最终出现，也不能算通过，
+    # 否则会把 Issue #1 那类主线程阻塞缺陷吞掉。
+    assert not anr, (
+        f"Status 页分享出现 ANR（{anr}），耗时 {cost:.1f}s；"
+        "正常路径不应弹出无响应对话框，见 Issue #1"
+    )
