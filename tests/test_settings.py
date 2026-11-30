@@ -73,3 +73,22 @@ def test_tc15_distance_units_feet(app: Device):
         "还原单位时未出现 Meters 选项"
     app(text="Meters").click()
     time.sleep(1)
+
+
+def test_tc13_keep_screen_on_toggle(app: Device):
+    """TC-13：Keep Screen On 勾选状态随点击正确切换。
+
+    说明：真实"屏幕常亮"效果需要读系统电源/屏幕超时状态才能断言，
+    自动化里不做这层校验，只断言 CheckBox 的 checked 属性与操作一致，
+    常亮效果以截图留证（与 TC-14 处理坐标格式显示的做法一致）。
+    """
+    base = BasePage(app)
+    base.goto("Settings")
+    page = SettingsPage(app)
+    assert page.wait_loaded(), "未进入 Settings 页"
+
+    page.set_checked("Keep Screen On", False)
+    assert not page.is_checked("Keep Screen On"), "取消勾选后状态未变为关闭"
+    page.set_checked("Keep Screen On", True)
+    assert page.is_checked("Keep Screen On"), "重新勾选后状态未变为开启"
+    app.screenshot("reports/tc13_keep_screen_on.png")

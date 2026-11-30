@@ -91,6 +91,8 @@ class SettingsPage(BasePage):
         return False
 
     def is_checked(self, title):
+        # 设置项可能在首屏之外，先滚动到它所在位置再读勾选状态
+        self.scroll_to(title)
         cb = self.checkbox_at(title)
         if cb is None:
             raise AssertionError(f"未找到设置项或其勾选框: {title}")
