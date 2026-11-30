@@ -5,7 +5,7 @@
 
 ## 阶段2：被测对象与可测功能点（工位机 Pixel 6 / API 34 模拟器）
 
-- 源码：barbeau/gpstest（Apache-2.0），分支 master，本地 D:\android-test\gpstest
+- 源码：barbeau/gpstest（Apache-2.0），分支 master，源码目录与本仓库同级（`../gpstest`）
 - 构建：JAVA_HOME=jbr-21 ./gradlew :GPSTest:assembleGoogleDebug
 - 产物：GPSTest/build/outputs/apk/google/debug/GPSTest-google-debug.apk（约 12 MB，debug 签名）
 - 安装：因签名与官方 release 包不同，须先 adb uninstall com.android.gpstest 再安装
