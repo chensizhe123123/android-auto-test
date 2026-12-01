@@ -34,6 +34,21 @@ android-auto-test/
 └── reports/               # HTML 报告 + 用例证据截图
 ```
 
+## 执行阶段
+
+项目按八个阶段推进，各阶段产出均可在仓库内查证。
+
+| 阶段 | 内容 | 本仓库对应产出 |
+|---|---|---|
+| 0 | 环境搭建：Android Studio、platform-tools、Pixel 6 / API 34 模拟器、Python 测试依赖 | 见下文「环境要求」 |
+| 1 | 跑通官方示例：`testing-samples` 的 Espresso BasicSample | 外部工作区 `../testing-samples`，构建产物未入库 |
+| 2 | 确定被测对象与可测功能点 | `notes.md` |
+| 3 | 测试设计：计划与用例 | `docs/test-plan.md`、`docs/test-cases.md`（22 条） |
+| 4 | 手工执行并记录缺陷 | `docs/test-cases.md`「阶段 4 执行记录」、Issue #1–#4 |
+| 5 | 自动化：页面对象 + pytest + HTML 报告 | `pages/`、`tests/`、`conftest.py`、`reports/report.html` |
+| 6 | 测试报告 | `docs/test-report.md` |
+| 7 | 交付：仓库、README 与运行说明 | `README.md`、本仓库 |
+
 ## 环境要求
 
 - Python 3.13（实测 3.13.15）
